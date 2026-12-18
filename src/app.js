@@ -19,6 +19,8 @@ import {
 
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./docs/swagger.js";
 
 const app = express();
 
@@ -72,5 +74,6 @@ app.use("/api/v1/deliveries", deliveryRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 export default app;
