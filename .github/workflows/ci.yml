@@ -28,3 +28,6 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           find src -name "*.js" -print0 | xargs -0 -n1 node --check
+
+      - name: Build Docker image
+        run: docker build -t hookrelay:ci .
