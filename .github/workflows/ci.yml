@@ -1,5 +1,5 @@
 
-name: HookRelay CI
+name: HookRelay CI/CD
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   verify:
-    name: Verify HookRelay
+    name: Verify and Publish Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -29,5 +29,21 @@ jobs:
         run: |
           find src -name "*.js" -print0 | xargs -0 -n1 node --check
 
-      - name: Build Docker image
-        run: docker build -t hookrelay:ci .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/hookrelay:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/hookrelay:${{ github.sha }}
