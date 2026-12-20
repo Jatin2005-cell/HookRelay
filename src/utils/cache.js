@@ -1,7 +1,7 @@
 
 import { redisConnection } from "../config/redis.js";
 
-// Separate connection so cache failures don't block BullMQ operations.
+
 const cacheRedis = redisConnection.duplicate({
   maxRetriesPerRequest: 1,
   enableOfflineQueue: false,
@@ -22,7 +22,7 @@ export async function getCache(key) {
     try {
       return JSON.parse(cachedData);
     } catch {
-      // Remove corrupted cache data.
+      
       await cacheRedis.del(key);
       return null;
     }
