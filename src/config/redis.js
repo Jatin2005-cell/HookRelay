@@ -2,10 +2,7 @@
 import IORedis from "ioredis";
 import { env } from "./env.js";
 
-export const redisConnection = new IORedis({
-  host: env.REDIS_HOST,
-  port: env.REDIS_PORT,
-
+const redisOptions = {
   // Required by BullMQ.
   maxRetriesPerRequest: null,
 
@@ -13,7 +10,17 @@ export const redisConnection = new IORedis({
   retryStrategy(times) {
     return Math.min(times * 500, 5000);
   },
-});
+};
+
+// Production: connect using Upstash Redis URL.
+// Local development: connect using host and port.
+export const redisConnection = env.REDIS_URL
+  ? new IORedis(env.REDIS_URL, redisOptions)
+  : new IORedis({
+      ...redisOptions,
+      host: env.REDIS_HOST,
+      port: env.REDIS_PORT,
+    });
 
 redisConnection.on("connect", () => {
   console.log("Redis: connecting...");
@@ -35,7 +42,6 @@ redisConnection.on("close", () => {
   console.log("Redis: connection closed");
 });
 
-// Gracefully close Redis connection
 export async function closeRedisConnection() {
   if (redisConnection.status !== "end") {
     await redisConnection.quit();

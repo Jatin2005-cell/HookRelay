@@ -25,6 +25,18 @@ const envSchema = z.object({
       { message: "Invalid MongoDB connection URI" }
     ),
 
+  REDIS_URL: z
+    .string()
+    .trim()
+    .url()
+    .refine(
+      (value) =>
+        value.startsWith("redis://") ||
+        value.startsWith("rediss://"),
+      { message: "Invalid Redis connection URL" }
+    )
+    .optional(),
+
   REDIS_HOST: z.string().trim().min(1).default("127.0.0.1"),
 
   REDIS_PORT: z.coerce
