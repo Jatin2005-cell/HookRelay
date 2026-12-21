@@ -75,5 +75,7 @@ app.use("/api/v1/deliveries", deliveryRoutes);
 app.use(notFound);
 app.use(errorHandler);
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-
+app.get("/api-docs.json", (req, res) => {
+  res.json(swaggerSpec);
+});
 export default app;

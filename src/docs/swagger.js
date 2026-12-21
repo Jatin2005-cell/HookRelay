@@ -13,11 +13,15 @@ const options = {
     },
 
     servers: [
-      {
-        url: "http://localhost:5000",
-        description: "Local development",
-      },
-    ],
+  {
+    url: "https://hookrelay-api-manx.onrender.com",
+    description: "Production server",
+  },
+  {
+    url: "http://localhost:5000",
+    description: "Local development",
+  },
+],
 
     components: {
       securitySchemes: {
