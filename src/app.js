@@ -71,11 +71,11 @@ app.use("/api/v1/events", eventRateLimiter, eventRoutes);
 app.use("/api/v1/endpoints", endpointRoutes);
 
 app.use("/api/v1/deliveries", deliveryRoutes);
-
-app.use(notFound);
-app.use(errorHandler);
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.get("/api-docs.json", (req, res) => {
   res.json(swaggerSpec);
 });
+app.use(notFound);
+app.use(errorHandler);
+
 export default app;
